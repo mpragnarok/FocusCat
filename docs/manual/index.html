@@ -66,7 +66,7 @@ ul.issues li{margin:.5em 0}
 <div class="wrap">
 <button class="theme-btn" type="button" id="themeBtn">切換深淺色</button>
 <h1>FocusCat 使用手冊</h1>
-<p class="sub">版本 0.6.21 · 2026-10-26 · 網頁版 · <a href="../">回到介紹頁</a></p>
+<p class="sub">版本 0.6.22 · 2026-10-29 · 網頁版 · <a href="../">回到介紹頁</a></p>
 
 <nav class="toc">
 <strong>目錄</strong>
@@ -415,6 +415,10 @@ ul.issues li{margin:.5em 0}
 </ul>
 <p class="src">副檔名清單來自 <code>pomodoro/Sources/PomodoroCore/LinkPolicy.swift</code> 的 <code>fileExtensions</code>，本機網站的三個主機名稱是同一檔的 <code>loopbackHosts</code>。改了那裡要改這裡。</p>
 <figure><img src="img/focuscat-panel-automation-local-link-light.png" alt="面板最上面紅字「找不到檔案：週報.md」；下面的「自動化」卡有兩件：「【要你處理】說明頁改版 — 本機預覽好了」右邊一顆「看預覽」（本機網站，前面一個電腦圖示），「【要你處理】整理週報 — 要你確認收件人」右邊一顆「看週報」（本機檔案，前面一個文件圖示）"><figcaption>本機連結：「看預覽」開本機網站，「看週報」開家目錄裡的檔案；檔案不在時最上面寫「找不到檔案」（假資料）</figcaption></figure>
+<p id="job-actions"><strong>按鈕跑指令，先問你（0.6.22）。</strong>寫狀態檔的人可以替一件工作放「重跑」「清理」這類按鈕。按下去<strong>不會馬上做</strong>：那一列原地換成一句問話，加一顆確認鈕和「不要」。你按確認，才在你的電腦上跑那個指令；按「不要」、按 Esc、20 秒沒動作，都什麼也不做。跑完，那一列用灰字寫「做完了」，失敗用紅字寫原因。</p>
+<figure><img src="img/focuscat-panel-board-confirm-ask-light.png" alt="看板上「夜間備份」那一列，按了「重跑」之後原地換成一句問話「會從頭重新執行一次備份，確定嗎？」，下面一顆「重跑」確認鈕和一顆「不要」"><figcaption>按下「重跑」之後：先問一句，你確認才做（假資料）</figcaption></figure>
+<figure><img src="img/focuscat-panel-board-confirm-results-light.png" alt="做完之後兩列各一行字：夜間備份是紅字「重跑結束碼 1：找不到備份目錄」，每週報表是灰字「重跑做完了：報表已更新」"><figcaption>做完：成功是灰字，失敗是紅字加原因（假資料）</figcaption></figure>
+<p>這種按鈕有一道門：只有你在「設定 → 外掛 → 自動化工作」的「允許按鈕執行的程式」登記過的程式才會跑，沒登記的，按了只會告訴你要去哪裡登記。登記請填你自己寫的腳本的完整路徑，不要登記 <code>sh</code>、<code>python3</code> 這類什麼都能跑的工具。狀態檔或它所在的資料夾，別人寫得進去的，也不跑。</p>
 <p><strong>升級之後：</strong>外掛裝好就是你的檔，升級 FocusCat 不會自己換掉。
 這一版附的自動化工作跟你裝的不一樣時，面板上面會多一段橘字，問你要不要「換成附的版本…」，見<a href="#replace">「換成附的版本」</a>。</p>
 <p><strong>要自己寫狀態檔的人：</strong>格式寫在 外掛規格 <code>plugins.md</code>（裝好的 app 裡附一份：<code>FocusCat.app/Contents/Resources/docs/plugins.md</code>）「自動化工作外掛」那一節。
